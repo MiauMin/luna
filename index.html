@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna de Sal Tours</title>
+ <link href="estilos/est.css" rel="stylesheet" type="text/css">
+ <link href="estilos/estq.css" rel="stylesheet" type="text/css">
+
+ 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<style>
+
+/* ===== VARIABLES ===== */
+:root {
+  --color-navbar: #398b99;
+}
+
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  background-color: #ffffff;
+}
+
+/* ===== NAVBAR ===== */
+.mi-navbar {
+  background-color: var(--color-navbar);
+  z-index: 1000;
+}
+
+/* ===== OLA ARRIBA ===== */
+.ola-top {
+  position: absolute;
+  top: 40px; /* debajo del navbar */
+  left:0;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.ola-top svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ola-top path {
+  fill: var(--color-navbar);
+}
+
+/* ===== VIDEO ===== */
+.video-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DEGRADADO BLANCO */
+.video-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.6) 60%,
+    rgba(255,255,255,1) 100%
+  );
+}
+
+/* ===== PORTADA ===== */
+.principal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  z-index: 3;
+}
+
+.principal h1 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.btn-custom {
+  background-color: white;
+  color: var(--color-navbar);
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+
+
+/* TEXTO */
+.blog-text{
+padding:20px;
+text-align:left;
+}
+
+.tag{
+background:var(--color-principal);
+color:white;
+padding:5px 10px;
+border-radius:10px;
+font-size:12px;
+}
+.promo-semana-santa {
+    padding: 80px 20px;
+    background: linear-gradient(to right, #398b99, #2f6f7c);
+    color: white;
+}
+
+.promo-semana-santa h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    margin-bottom: 40px;
+    font-size: 18px;
+}
+
+.promo-box {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.promo-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.promo-box li {
+    margin: 10px 0;
+}
+
+.precio {
+    font-size: 22px;
+    margin: 20px 0;
+    color: #398b99;
+}
+/* TIPS */
+.tips{
+padding:80px 20px;
+background:var(--color-suave);
+text-align:center;
+}
+
+.tip-box{
+background:white;
+padding:20px;
+border-radius:15px;
+margin:10px;
+}
+
+
+/*BOTON VER MAS DESTINNOS */
+.btn-primary {
+  background-color: #398b99;
+  border-color: #398b99;
+}
+
+.btn-primary:hover {
+  background-color: #8b9192;
+  border-color: #7b7f80;
+}
+
+/**/
+@media (max-width: 768px) {
+
+  .principal {
+    width: 90%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .principal h1 {
+    font-size: 2rem; /* más pequeño en celular */
+  }
+
+  .principal p {
+    font-size: 1rem;
+  }
+
+  .btn-estrella {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top ">
+<div class="container">
+
+<a class="navbar-brand" href="#">
+<img src="img/Paisaje de flamencos en el crepúsculo.png" height="50">LUNA DE SAL
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+<li class="nav-item"><a class="nav-link" href="quien.html">¿Quienes somos?</a></li>
+<li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+<li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+<li class="nav-item"><a class="nav-link" href="contactos.html">Contactos</a></li>
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- ===== OLA DEBAJO DEL NAVBAR ===== -->
+<div class="ola-top">
+  <svg viewBox="0 0 500 150" preserveAspectRatio="none" style="height: 100%; width: 100%;"><path d="M-2.54,103.13
+     C252.54,226.48 356.94,-12.31 499.15,89.31 L500.00,0.00 L0.00,0.00 Z" style="stroke: none; fill: #398b99;"></path></svg>
+</div>
+
+<!-- ===== VIDEO + PORTADA ===== -->
+<div class="video-container">
+
+<video muted autoplay loop>
+  <source src="videof.mp4" type="video/mp4">
+</video>
+
+<div class="principal">
+<div class="col">
+  <h1>LUNA DE SAL TOURS</h1>
+  <p>Explora Bolivia con experiencias únicas</p>
+  <button class="btn-estrella"><a class="nav-link" href="contactos.html">Explorar destinos</a></button>
+</div>
+</div>
+</div>
+
+<!-- DESTINOS -->
+<div class="container my-5">
+  <div id="destinos" class="text-center p-5 rounded-4 shadow";>
+    
+    <h2 class="mb-4 fw-bold" style="color: #398b99;">
+      ✈️ ¡Algunos de nuestros destinos!
+    </h2>
+    
+    <p class="lead mx-auto" style="max-width: 700px; color: #555;">
+      Descubre Bolivia como nunca antes. Explora paisajes que parecen de otro planeta: 
+      desde desiertos de sal infinitos hasta selvas vibrantes llenas de vida. 
+      Vive una aventura única que supera cualquier expectativa y conecta con la magia natural de cada rincón del país.
+    </p>
+
+
+<div class="row mt-5">
+
+<div class="col-md-4 mb-4">
+<div class="card h-100">
+<img src="img/images.jpg" class="card-img-top">
+<div class="card-body">
+<h5>Salar de Uyuni</h5>
+<p>El Salar de Uyuni es el desierto de sal más grande del mundo, famoso 
+  por su efecto espejo durante la temporada de lluvias. Un paisaje único e infinito que parece sacado de otro planeta</p>
+<ul class="text-start">
+<li>📍 Potosí</li>
+<li>⏱️ 1-3 días</li>
+<li>⭐ Fotografía</li>
+</ul>
+<a href="servicios.html" class="btn btn-custom">Ver tour</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="card h-100">
+<img src="img/lapaz.jpg" class="card-img-top">
+<div class="card-body">
+<h5>La Paz</h5>
+<p>La Paz es una ciudad única rodeada de montañas, donde la modernidad y la tradición conviven. Con sus teleféricos, 
+  mercados y la imponente vista del Illimani, ofrece una experiencia vibrante y auténtica.</p>
+<ul class="text-start">
+<li>🚡 Teleférico</li>
+<li>📸 Miradores</li>
+</ul>
+<a href="servicios.html" class="btn btn-custom">Ver tour</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4">
+<div class="card h-100">
+<img src="img/madidi.jpg" class="card-img-top">
+<div class="card-body">
+<h5>Madidi</h5>
+<p>El Parque Nacional Madidi es uno de los lugares con mayor biodiversidad del mundo.
+   Un paraíso natural lleno de selva, ríos y vida silvestre, ideal para una aventura inolvidable.</p>
+<ul class="text-start">
+<li>🌿 Selva</li>
+<li>🦜 Fauna</li>
+</ul>
+<a href="servicios.html" class="btn btn-custom">Ver tour</a>
+</div>
+</div>
+</div>
+  
+
+
+<a href="contactos.html" class="btn btn-primary">
+  Explorar destinos
+</a>
+
+</div>
+</div>
+</div>
+
+
+</div>
+</div>
+
+</div>
+</div>
+<!-- TOURS DE 1 DÍA -->
+<div class="container section text-center">
+
+<h2>Tours de 1 Día</h2>
+<p class="mb-4">No necesitas varios días para vivir algo increíble… solo necesitas el tour correcto.</p>
+
+<div class="row mt-4">
+
+<!-- 1 -->
+<div class="col-md-3 mb-4">
+<div class="card h-100">
+<img src="img/salar1.jpg" class="card-img-top">
+<div class="card-body text-start">
+
+<h5>Salar de Uyuni Express</h5>
+<p>Explora el increíble salar en una experiencia rápida pero inolvidable.</p>
+
+<ul>
+<li>📍 Uyuni</li>
+<li>⏱️ 1 día</li>
+<li>🚙 Transporte 4x4</li>
+<li>⭐ Fácil</li>
+</ul>
+
+<p><strong>Incluye:</strong> transporte + guía + almuerzo</p>
+
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="col-md-3 mb-4">
+<div class="card h-100">
+<img src="img/lap.jpg" class="card-img-top">
+<div class="card-body text-start">
+
+<h5>City Tour La Paz</h5>
+<p>Recorre la ciudad, cultura, historia y vistas únicas.</p>
+
+<ul>
+<li>📍 La Paz</li>
+<li>⏱️ 1 día</li>
+<li>🚡 Teleférico</li>
+<li>⭐ Fácil</li>
+</ul>
+
+<p><strong>Incluye:</strong> guía + transporte</p>
+
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="col-md-3 mb-4">
+<div class="card h-100">
+<img src="img/lagoti.jpg" class="card-img-top">
+<div class="card-body text-start">
+
+<h5>Copacabana + Isla del Sol</h5>
+<p>Descubre el Lago Titicaca en un solo día.</p>
+
+<ul>
+<li>📍 Copacabana</li>
+<li>⏱️ 1 día</li>
+<li>🚤 Lancha</li>
+<li>⭐ Fácil</li>
+</ul>
+
+<p><strong>Incluye:</strong> transporte + guía</p>
+
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="col-md-3 mb-4">
+<div class="card h-100">
+<img src="img/valledelaluna.jpg" class="card-img-top">
+<div class="card-body text-start">
+
+<h5>Valle de la Luna + Teleférico</h5>
+<p>Una experiencia única entre paisajes surrealistas.</p>
+
+<ul>
+<li>📍 La Paz</li>
+<li>⏱️ 1 día</li>
+<li>🌄 Formaciones rocosas</li>
+<li>⭐ Fácil</li>
+</ul>
+
+<p><strong>Incluye:</strong> transporte + guía</p>
+
+</div>
+</div>
+</div>
+
+
+<a href="servicios.html" class="btn btn-primary">Ver todos los destinos</a>
+</div>
+</div>
+
+
+
+ <!-- PRODUCTO ESTRELLA -->
+<section class="estrella">
+<h2>⭐ Nuestro Producto Estrella ⭐</h2>
+
+<div class="container contenedor-estrella">
+
+<div class="img-estrella">
+<img src="img/saut2.jpg" alt="Salar de Uyuni">
+</div>
+
+<div class="info-estrella">
+<h3>Salar de Uyuni</h3>
+
+
+<p>
+Descubre el Salar de Uyuni, un lugar único donde el cielo y la tierra se fusionan creando paisajes inolvidables.
+</p>
+
+
+<ul>
+<li>📍 Potosí, Bolivia</li>
+<li>⏱️ 1 a 3 días</li>
+<li>📸 Ideal para fotografía</li>
+<li>🚙 Tours en 4x4</li>
+</ul>
+
+<a href="servicios.html" class="btn btn-primary">Ver todos los destinos</a>
+</div>
+
+</div>
+</section>
+
+</section>
+<!-- PROMOCION -->
+<section class="promo-semana-santa" id="promo">
+  <div class="container text-center">
+
+    <h2>🌄 Promoción Semana Santa</h2>
+    <p class="subtitulo">Descubre el Salar de Uyuni con una experiencia única</p>
+
+    <div class="row mt-5">
+
+      <div class="col-md-4 mb-4">
+
+<div class="promo-box">
+  <h3>💸 Paquete Económico (3D/2N)</h3>
+
+  <ul>
+    <li>🚐 Transporte compartido</li>
+    <li>🏕️ Hospedaje básico (hostal o cabaña)</li>
+    <li>🍽️ Alimentación básica</li>
+    <li>🧭 Guía local</li>
+    <li>📸 Paradas principales</li>
+  </ul>
+
+  <p class="precio">🔥 Desde <strong>$95</strong> por persona</p>
+
+  <a href="contactos.html" class="btn btn-turquesa mt-2">
+    Reservar ahora
+  </a>
+</div>
+</div>
+    
+      
+      
+      <div class="col-md-4 mb-4">
+      
+       <div class="promo-box">
+  <span class="badge bg-warning text-dark mb-2">🔥 Más vendido</span>
+
+  <h3>✨ Paquete Estándar (3D/2N)</h3>
+
+  <ul>
+    <li>🚐 Transporte cómodo</li>
+    <li>🏨 Hospedaje incluido</li>
+    <li>🍽️ Alimentación completa</li>
+    <li>🧭 Guía profesional</li>
+    <li>📸 Paradas en lugares icónicos</li>
+  </ul>
+
+  <p class="precio">🔥 Desde <strong>$120</strong> por persona</p>
+
+  <a href="contactos.html" class="btn btn-turquesa mt-2">
+    Reservar ahora
+  </a>
+</div>
+</div>
+
+
+     <div class="col-md-4 mb-4">
+      
+        <div class="promo-box">
+  <h3>👑 Paquete Premium (4D/3N)</h3>
+
+  <ul>
+    <li>🚐 Transporte privado</li>
+    <li>🏨 Hotel 3★ o superior</li>
+    <li>🍽️ Alimentación completa + snacks</li>
+    <li>🧭 Guía especializado</li>
+    <li>📸 Tours exclusivos y spots únicos</li>
+  </ul>
+
+  <p class="precio">🔥 Desde <strong>$180</strong> por persona</p>
+
+  <a href="contactos.html" class="btn btn-turquesa mt-2">
+    Reservar ahora
+  </a>
+</div>
+      </div>
+      
+    
+    
+  </div>
+
+  
+</section>
+<!-- TESTIMONIOS -->
+<!-- TESTIMONIOS -->
+<section class="testimonios text-center">
+  <div class="container">
+    <h2>Lo que dicen nuestros viajeros</h2>
+    <p>Experiencias reales que hablan por nosotros</p>
+
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <div class="test-box">
+          <p>⭐⭐⭐⭐⭐</p>
+          <p>"Una experiencia inolvidable en Uyuni."</p>
+          <small>- María Goytia</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="test-box">
+          <p>⭐⭐⭐⭐⭐</p>
+          <p>"Todo perfectamente organizado."</p>
+          <small>- Carlos Rojas</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="test-box">
+          <p>⭐⭐⭐⭐⭐</p>
+          <p>"Volvería sin dudarlo."</p>
+          <small>- Ana Fernandez</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row text-center text-md-start">
+
+      <!-- INFO -->
+      <div class="col-md-4 mb-4">
+        <h5>Luna de Sal Tours</h5>
+        <p>Viajes únicos en Bolivia.</p>
+      </div>
+
+      <!-- ENLACES -->
+      <div class="col-md-4 mb-4">
+        <h5>Enlaces</h5>
+        <div class="d-flex flex-column">
+          <a href="index.html">Inicio</a>
+          <a href="quien.html">¿Quiénes somos?</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="blogs.html">Blog</a>
+          <a href="contactos.html">Contactos</a>
+        </div>
+      </div>
+
+      <!-- CONTACTO + REDES -->
+      <div class="col-md-4 mb-4">
+        <h5>Contacto</h5>
+        <p>Email: info@lunadesal.com</p>
+
+        <!-- REDES SOCIALES -->
+        <div class="redes-footer mt-3">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/59100000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom text-center mt-4">
+      © 2026 Luna de Sal Tours
+    </div>
+  </div>
+</footer>
+
+<div class="redes-sociales">
+  <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://wa.me/59100000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://www.tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i>
+  </a>
+</div>
+
+<!-- Bootstrap JS (incluye Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
